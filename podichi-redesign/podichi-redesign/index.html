@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HarvestLink — Smart Farming with AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ── Navbar ──────────────────────────────────────────────── -->
+<nav class="main-nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+          d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">HarvestLink</span>
+  </a>
+  <div class="nav-links">
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#stats" class="nav-link">Impact</a>
+    <a href="farmer_dashboard.html" class="btn-outline-nav">Farmer Login</a>
+    <a href="shop_dashboard.html" class="btn-primary-nav">Shop Login</a>
+  </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-scan"></div>
+  <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80"
+    class="hero-bg-img" alt="field">
+
+  <div class="hero-content">
+    <div class="hero-pill">
+      <span class="hero-pill-dot"></span>
+      Live across 10+ Tamil Nadu districts
+    </div>
+
+    <h1 class="hero-title">
+      Empowering <span class="hero-title-accent">Tamil Nadu Farmers</span><br>with Smart AI
+    </h1>
+
+    <p class="hero-subtitle">
+      Connect directly with shops, predict crop demand, and prevent food wastage using our advanced ML prediction engine.
+    </p>
+
+    <div class="hero-cta">
+      <a href="farmer_dashboard.html" class="btn btn-primary btn-lg">
+        <svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+        Start Farming Smarter
+      </a>
+      <a href="#features" class="btn btn-ghost btn-lg">
+        Explore Features
+        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features ────────────────────────────────────────────── -->
+<section id="features" class="section" style="background:var(--abyss);">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">AI-Powered Solutions</span>
+      <h2 class="section-title">Our AI Solutions</h2>
+      <p class="section-subtitle">Four intelligent models working together to optimize every decision in your farming journey.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card animate-fadeIn" style="--icon-glow:var(--glow-500);">
+        <div class="feature-icon feature-icon-green">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Crop AI</h3>
+        <p class="feature-desc">Personalized crop recommendations based on soil, weather, and market demand.</p>
+      </div>
+
+      <div class="feature-card animate-fadeIn-1" style="--icon-glow:var(--accent-blue);">
+        <div class="feature-icon feature-icon-blue">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Demand Forecast</h3>
+        <p class="feature-desc">Accurate prediction of vegetable demand and prices to optimize production.</p>
+      </div>
+
+      <div class="feature-card animate-fadeIn-2" style="--icon-glow:var(--accent-red);">
+        <div class="feature-icon feature-icon-red">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Price Alert</h3>
+        <p class="feature-desc">Early warning system for price crashes, helping farmers pivot quickly.</p>
+      </div>
+
+      <div class="feature-card animate-fadeIn-3" style="--icon-glow:var(--accent-amber);">
+        <div class="feature-icon feature-icon-amber">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </div>
+        <h3 class="feature-title">Anti-Waste</h3>
+        <p class="feature-desc">Smart spoilage risk scoring and circular economy suggestions for excess produce.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats ────────────────────────────────────────────────── -->
+<section id="stats" class="stats-banner">
+  <div class="container">
+    <div class="stats-grid-home">
+      <div class="stat-item-home animate-fadeIn">
+        <div class="big-num">5,000+</div>
+        <div class="stat-desc">Farmers Helped</div>
+      </div>
+      <div class="stat-item-home animate-fadeIn-1">
+        <div class="big-num">30%</div>
+        <div class="stat-desc">Wastage Reduced</div>
+      </div>
+      <div class="stat-item-home animate-fadeIn-2">
+        <div class="big-num">94%</div>
+        <div class="stat-desc">Model Accuracy</div>
+      </div>
+      <div class="stat-item-home animate-fadeIn-3">
+        <div class="big-num">10+</div>
+        <div class="stat-desc">TN Districts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────── -->
+<footer>
+  <a href="index.html" class="footer-logo">
+    <div class="footer-logo-icon">
+      <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+          d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+      </svg>
+    </div>
+    <span class="footer-logo-text">HarvestLink</span>
+  </a>
+  <p class="footer-copy">&copy; 2024 HarvestLink Tamil Nadu. Built with AI for sustainable farming.</p>
+</footer>
+
+</body>
+</html>

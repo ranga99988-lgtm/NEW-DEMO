@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop AI Recommender — HarvestLink</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body style="background:var(--void);min-height:100vh;">
+
+<!-- Top Nav -->
+<nav style="background:var(--abyss);border-bottom:1px solid var(--border-1);padding:0 32px;height:62px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;">
+  <a href="farmer_dashboard.html" style="display:flex;align-items:center;gap:8px;color:var(--glow-400);font-weight:600;text-decoration:none;font-size:.855rem;transition:all .2s;">
+    <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+    </svg>
+    Back to Dashboard
+  </a>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div style="width:22px;height:22px;border-radius:50%;background:rgba(0,204,80,.12);border:1px solid rgba(0,204,80,.2);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:var(--glow-400);">1</div>
+    <span style="font-size:.78rem;font-weight:600;color:var(--text-muted);">Input Land Details</span>
+  </div>
+</nav>
+
+<div style="max-width:960px;margin:0 auto;padding:36px 24px;">
+  <div style="margin-bottom:28px;">
+    <h1 style="font-size:1.7rem;font-weight:800;letter-spacing:-.04em;margin-bottom:6px;">Crop AI Recommender</h1>
+    <p style="color:var(--text-muted);font-size:.87rem;">Fill in your land details and our AI will suggest the best crops for your conditions.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+    <!-- Form Card -->
+    <div class="card card-glow animate-fadeIn" style="padding:30px;">
+      <h2 style="font-size:1rem;font-weight:700;margin-bottom:22px;letter-spacing:-.02em;">Crop Assessment Form</h2>
+
+      <form id="recommendationForm" style="display:flex;flex-direction:column;gap:17px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="form-group">
+            <label class="form-label">District</label>
+            <select id="district" class="form-select">
+              <option>Salem</option>
+              <option>Coimbatore</option>
+              <option>Madurai</option>
+              <option>Chennai</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Land Area (Acres)</label>
+            <input type="number" id="land_area" value="2" class="form-input">
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="form-group">
+            <label class="form-label">Soil Type</label>
+            <select id="soil_type" class="form-select">
+              <option>Black Soil</option>
+              <option>Red Soil</option>
+              <option>Clay</option>
+              <option>Sandy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Water Availability</label>
+            <select id="water_availability" class="form-select">
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="form-group">
+            <label class="form-label">Previous Crop</label>
+            <select id="previous_crop" class="form-select">
+              <option>Rice</option>
+              <option>Corn</option>
+              <option>None</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Current Season</label>
+            <select id="season" class="form-select">
+              <option>Summer</option>
+              <option>Winter</option>
+              <option>Monsoon</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="padding-top:6px;">
+          <button type="submit" class="btn btn-primary btn-full" style="padding:13px;">
+            <svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            Get AI Recommendation
+          </button>
+          <p style="text-align:center;font-size:.72rem;color:var(--text-dim);margin-top:12px;">
+            API will auto-fill weather data for your district
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <!-- Result Card -->
+    <div id="resultContainer" class="result-card hidden animate-fadeIn">
+      <div class="result-eyebrow">Top Recommendation</div>
+      <div class="result-crop-name" id="resultCrop">Tomato</div>
+
+      <div style="margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--text-muted);margin-bottom:7px;">
+          <span>Confidence Score</span>
+          <span id="resultConf" style="color:var(--glow-300);font-weight:700;">94%</span>
+        </div>
+        <div class="conf-bar-track">
+          <div id="confBar" class="conf-bar-fill" style="width:94%"></div>
+        </div>
+        <div class="conf-labels"><span>0%</span><span>100%</span></div>
+      </div>
+
+      <div class="result-stat">
+        <span class="result-stat-emoji">💰</span>
+        <div>
+          <div class="result-stat-label">Expected Profit</div>
+          <div class="result-stat-value">₹45,000 / Acre</div>
+        </div>
+      </div>
+      <div class="result-stat">
+        <span class="result-stat-emoji">📊</span>
+        <div>
+          <div class="result-stat-label">Market Demand</div>
+          <div class="result-stat-value">Very High (Pongal Spike)</div>
+        </div>
+      </div>
+
+      <div class="result-divider"></div>
+      <p class="result-tamil" id="tamilSummary">"உங்கள் நிலத்திற்கு தக்காளி சிறந்தது"</p>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state animate-fadeIn-1">
+      <div class="empty-state-icon">
+        <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+        </svg>
+      </div>
+      <h3 class="empty-state-title">Waiting for details...</h3>
+      <p class="empty-state-desc">Our AI needs your land info to make a prediction.</p>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/main.js"></script>
+<script>
+  document.getElementById('recommendationForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.classList.add('btn-loading');
+    btn.textContent = ' Analyzing...';
+
+    const formData = {
+      district: document.getElementById('district').value,
+      land_area: parseFloat(document.getElementById('land_area').value),
+      soil_type: document.getElementById('soil_type').value,
+      water_availability: document.getElementById('water_availability').value,
+      previous_crop: document.getElementById('previous_crop').value,
+      season: document.getElementById('season').value
+    };
+
+    try {
+      const res = await getSmartPrediction(formData);
+      document.getElementById('emptyState').classList.add('hidden');
+      document.getElementById('resultContainer').classList.remove('hidden');
+      document.getElementById('resultCrop').innerText = res.recommended_crop;
+      const conf = (res.confidence_scores.crop * 100).toFixed(0);
+      document.getElementById('resultConf').innerText = conf + '%';
+      document.getElementById('confBar').style.width = conf + '%';
+      document.getElementById('tamilSummary').innerText = res.tamil_summary;
+      if (typeof showToast === 'function') showToast('Prediction successfully generated!');
+    } catch(err) { console.error(err); }
+    finally {
+      btn.classList.remove('btn-loading');
+      btn.innerHTML = '<svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg> Get AI Recommendation';
+    }
+  };
+</script>
+</body>
+</html>

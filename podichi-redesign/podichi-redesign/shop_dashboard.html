@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Dashboard — HarvestLink</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body style="display:flex;min-height:100vh;background:var(--void);">
+
+<button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+  <svg width="17" height="17" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+  </svg>
+</button>
+
+<!-- ── Sidebar (Blue-tinted for shop) ───────────────────── -->
+<aside class="sidebar" id="sidebar" style="background:#060a10;">
+  <a href="index.html" class="sidebar-logo">
+    <div class="sidebar-logo-icon" style="background:linear-gradient(135deg,#60a5fa,#2563eb);box-shadow:0 0 16px rgba(59,130,246,.4);">
+      <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+      </svg>
+    </div>
+    <span class="sidebar-logo-text">HarvestLink</span>
+  </a>
+
+  <div class="sidebar-section-label">Shop Portal</div>
+
+  <nav class="sidebar-nav">
+    <a href="shop_dashboard.html" class="sidebar-link" style="background:rgba(59,130,246,.1);color:#93c5fd;border:1px solid rgba(59,130,246,.12);">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+      Inventory
+    </a>
+    <a href="#" class="sidebar-link">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+      </svg>
+      Local Suppliers
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button onclick="logout()" class="sidebar-logout">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+      </svg>
+      Logout
+    </button>
+  </div>
+</aside>
+
+<!-- ── Main ─────────────────────────────────────────────── -->
+<main style="flex:1;overflow-y:auto;min-width:0;">
+
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1>Shop Management</h1>
+      <p>Demand forecasting &amp; supplier network overview</p>
+    </div>
+    <div class="alert alert-danger" style="padding:9px 15px;border-radius:var(--r-md);flex-direction:row;align-items:center;">
+      <svg class="alert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+      </svg>
+      <div class="alert-content"><h4>3 Spoilage Risks Found</h4></div>
+    </div>
+  </div>
+
+  <div class="page-content animate-fadeIn">
+
+    <!-- Top Row -->
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px;">
+
+      <!-- Demand Chart -->
+      <div class="card card-glow" style="padding:26px;">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:18px;letter-spacing:-.02em;">Weekly Demand Forecast (kg)</h3>
+        <div class="chart-container" style="height:290px;">
+          <canvas id="shopDemandChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Price Monitoring -->
+      <div class="card card-glow" style="padding:26px;border-top:2px solid var(--glow-500);box-shadow:var(--shadow-card),0 -2px 0 0 rgba(0,204,80,.3);">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:18px;letter-spacing:-.02em;">Price Monitoring</h3>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:22px;">
+          <div class="price-item">
+            <span class="price-item-name">Onion</span>
+            <span class="price-down">₹40 ↓</span>
+          </div>
+          <div class="price-item">
+            <span class="price-item-name">Tomato</span>
+            <span class="price-up">₹25 ↑</span>
+          </div>
+          <div class="price-item">
+            <span class="price-item-name">Potato</span>
+            <span class="price-flat">₹35 —</span>
+          </div>
+        </div>
+        <button class="btn btn-blue btn-full">Place Wholesale Order</button>
+      </div>
+    </div>
+
+    <!-- Farmer Suppliers -->
+    <div class="card card-glow" style="padding:26px;">
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:18px;letter-spacing:-.02em;">Nearby Farmer Suppliers</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+        <div class="supplier-card">
+          <div class="supplier-avatar">K</div>
+          <div>
+            <div class="supplier-name">Karthik S.</div>
+            <div class="supplier-meta">Tomato, Beans · 2km away</div>
+          </div>
+        </div>
+        <div class="supplier-card">
+          <div class="supplier-avatar">M</div>
+          <div>
+            <div class="supplier-name">Muthu R.</div>
+            <div class="supplier-meta">Onion, Potato · 5km away</div>
+          </div>
+        </div>
+        <div class="supplier-card">
+          <div class="supplier-avatar">R</div>
+          <div>
+            <div class="supplier-name">Ravi V.</div>
+            <div class="supplier-meta">Cabbage · 8km away</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="assets/main.js"></script>
+<script>
+  window.onload = () => {
+    updateChart('shopDemandChart','Demand (kg)',['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],[450,520,480,600,750,900,850],'bar');
+  };
+  function logout() { localStorage.clear(); window.location.href='index.html'; }
+  function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+</script>
+</body>
+</html>
